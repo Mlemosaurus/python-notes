@@ -1,0 +1,2 @@
+zdarec palec!
+rest; 123; 5;
