@@ -1,4 +1,5 @@
 #DEKORATORY, univerzalni sablona | pouziva se s @ pred definici jiny funkce
+from random import randint
 
 """
 import functools
@@ -26,6 +27,8 @@ def muj_dekorator(funkce):
 """
 #dekorator na čas
 import time
+from random import randint
+
 
 def zmer_cas(funkce):  
     @functools.wraps(funkce) # 1. Zachová metadata (jméno, dokumentaci)  
@@ -47,6 +50,26 @@ def zmer_cas(funkce):
     
 #pak akorát dej před funkci
 @zmer_cas
-def serad():
-    pass
+def serad()->list:
+    cisla= [randint(0,10000)for i in range(5000)]
+
+    for i in range(1,len(cisla)):
+            akt = cisla[i]
+            j = i-1
+            while j >= 0 and akt < cisla[j] :
+                    cisla[j + 1] = cisla[j]
+                    j -= 1
+            cisla[j + 1] = akt
+    
+    return cisla
+
+@zmer_cas
+def dlouhy():
+     time.sleep(1)
+
+
+if __name__ == "__main__":
+    print(serad()) #vytiskne časy
+
+    print(dlouhy())
 """
